@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  ```<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO: заголовок и описание страницы -->
+  <title>Александр — Frontend-разработчик | Портфолио</title>
+  <meta name="description" content="Александр — начинающий frontend-разработчик. HTML, CSS, JavaScript, Vue 3. Веб-визитки, вёрстка, UI/UX, SEO.">
+
+  <!-- Шрифт Inter из Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== 1. Переменные (цвета, отступы) ===== */
+    :root {
+      --bg: #0b0b14;            /* основной фон */
+      --bg-card: #141424;       /* фон карточек */
+      --border: #24243a;        /* цвет рамок */
+      --text: #e8e8f0;          /* основной текст */
+      --muted: #9a9ab0;         /* второстепенный текст */
+      --blue: #3b82f6;          /* неоновый синий */
+      --violet: #8b5cf6;        /* неоновый фиолетовый */
+      --gradient: linear-gradient(135deg, var(--blue), var(--violet));
+      --radius: 16px;
+      --transition: 0.3s ease;
+    }
+
+    /* ===== 2. Сброс стилей ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; } /* плавная прокрутка по якорям */
+
+    body {
+      font-family: 'Inter', 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Контейнер для центрирования контента */
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Общие стили секций */
+    section { padding: 90px 0; }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .section-subtitle { color: var(--muted); text-align: center; margin-bottom: 48px; }
+
+    /* Текст с градиентом */
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ===== 3. Кнопки ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .btn-primary { background: var(--gradient); color: #fff; }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.6); /* неоновое свечение */
+    }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--violet); }
+    .btn-outline:hover {
+      background: rgba(139, 92, 246, 0.15);
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+    }
+
+    /* ===== 4. Шапка (навигация) ===== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(11, 11, 20, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-weight: 800; font-size: 1.3rem; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); font-weight: 500; transition: color var(--transition); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Кнопка-бургер (видна только на мобильных) */
+    .burger { display: none; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+    /* ===== 5. Hero ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 64px;
+    }
+    /* Неоновые размытые пятна на фоне */
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.35;
+      z-index: -1;
+    }
+    .hero::before { background: var(--blue); top: 10%; left: -100px; }
+    .hero::after  { background: var(--violet); bottom: 5%; right: -100px; }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 7vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero-text { color: var(--muted); font-size: 1.15rem; max-width: 600px; margin-bottom: 36px; }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ===== 6. Навыки ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+    }
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--blue);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+    .skill-icon { font-size: 2.2rem; margin-bottom: 10px; }
+    .skill-name { font-weight: 600; }
+
+    /* ===== 7. Проект ===== */
+    .project-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      max-width: 850px;
+      margin: 0 auto;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    /* Градиентная полоска сверху карточки */
+    .project-card::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--gradient);
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.25);
+    }
+    .project-label { color: var(--violet); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+    .project-title { font-size: 2rem; font-weight: 800; margin: 8px 0 16px; }
+    .project-desc { color: var(--muted); margin-bottom: 24px; }
+
+    /* Бейджи HOT / WARM / COLD */
+    .lead-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tag { padding: 6px 14px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; }
+    .tag-hot  { background: rgba(239, 68, 68, 0.15);  color: #f87171; }
+    .tag-warm { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .tag-cold { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+
+    .project-features { list-style: none; margin-bottom: 32px; }
+    .project-features li { padding-left: 26px; position: relative; margin-bottom: 8px; }
+    .project-features li::before { content: "✓"; position: absolute; left: 0; color: var(--violet); font-weight: 700; }
+
+    /* ===== 8. Услуги ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--violet);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.25);
+    }
+    .service-icon {
+      width: 52px; height: 52px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.12);
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .service-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .service-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+    .service-price { font-size: 1.25rem; font-weight: 800; }
+
+    /* ===== 9. Контакты ===== */
+    .contact-box {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 56px 24px;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+    .contact-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+
+    /* ===== 10. Подвал ===== */
+    .footer { text-align: center; padding: 30px 0; color: var(--muted); border-top: 1px solid var(--border); font-size: 0.9rem; }
+
+    /* ===== 11. Анимация появления при прокрутке ===== */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Уважение к настройке «уменьшить движение» */
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ===== 12. Адаптив ===== */
+    @media (max-width: 768px) {
+      section { padding: 70px 0; }
+
+      /* Мобильное меню */
+      .burger { display: block; }
+      .nav-links {
+        position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 24px 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+
+      .hero { text-align: center; }
+      .hero-text { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+
+      .project-card { padding: 32px 22px; }
+      .project-title { font-size: 1.6rem; }
+
+      .services-grid { grid-template-columns: 1fr; } /* одна колонка */
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 400px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="container nav">
+      <a href="#hero" class="logo">Саша<span class="gradient-text">.dev</span></a>
+      <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#skills">Навыки</a></li>
+        <li><a href="#project">Проект</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 1. Hero ===== -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <span class="hero-badge">👋 Открыт для заказов</span>
+        <h1 class="hero-title">
+          Привет, меня зовут Александр.<br>
+          <span class="gradient-text">Frontend-разработчик</span>
+        </h1>
+        <p class="hero-text">
+          Мне 15 лет, я изучаю JavaScript и Vue.js и создаю современные,
+          быстрые и адаптивные сайты. Сейчас работаю над своим SaaS-проектом
+          <strong>AI Lead Manager</strong>.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contacts" class="btn btn-primary">Связаться со мной</a>
+          <a href="#project" class="btn btn-outline">Мой проект</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Навыки ===== -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title reveal">Мои <span class="gradient-text">навыки</span></h2>
+        <p class="section-subtitle reveal">Технологии, с которыми я работаю</p>
+        <div class="skills-grid">
+          <div class="skill-card reveal"><div class="skill-icon">🧱</div><div class="skill-name">HTML5</div></div>
+          <div class="skill-card reveal"><div class="skill-icon">🎨</div><div class="skill-name">CSS3</div></div>
+          <div class="skill-card reveal"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div></div>
+          <div class="skill-card reveal"><div class="skill-icon">💚</div><div class="skill-name">Vue 3</div></div>
+          <div class="skill-card reveal"><div class="skill-icon">🔀</div><div class="skill-name">Git</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. Главный проект ===== -->
+    <section id="project">
+      <div class="container">
+        <h2 class="section-title reveal">Мой главный <span class="gradient-text">проект, который сейчас на этапе разработки</span></h2>
+        <p class="section-subtitle reveal">То, чем я горжусь</p>
+
+        <article class="project-card reveal">
+          <span class="project-label">SaaS · AI · Vue 3</span>
+          <h3 class="project-title">🤖 AI Lead Manager</h3>
+          <p class="project-desc">
+            Сервис для автоматического анализа и квалификации входящих лидов.
+            AI оценивает заявки по бюджету, срочности и типу услуги, присваивает
+            им категорию и объясняет свою оценку — менеджеры экономят время
+            и работают только с самыми перспективными клиентами.
+          </p>
+
+          <div class="lead-tags">
+            <span class="tag tag-hot">🔥 HOT</span>
+            <span class="tag tag-warm">☀️ WARM</span>
+            <span class="tag tag-cold">❄️ COLD</span>
+          </div>
+
+          <ul class="project-features">
+            <li>Анализ бюджета, срочности и типа услуги</li>
+            <li>Автоматическая категоризация лидов</li>
+            <li>Понятное объяснение каждой оценки</li>
+          </ul>
+
+          <a href="https://github.com/FrontDeveloper1" target="_blank" rel="noopener" class="btn btn-primary">
+            Посмотреть на GitHub →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 4. Услуги ===== -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title reveal">Мои <span class="gradient-text">услуги</span></h2>
+        <p class="section-subtitle reveal">Чем я могу вам помочь</p>
+
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon">💼</div>
+            <h3 class="service-title">Веб-визитка</h3>
+            <p class="service-desc">Сайт-визитка для бизнеса, эксперта или специалиста.</p>
+            <p class="service-price gradient-text">3 000 – 7 000 ₽</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">📐</div>
+            <h3 class="service-title">Вёрстка по макетам</h3>
+            <p class="service-desc">Точная вёрстка по вашему макету (Pixel Perfect), адаптив под все устройства.</p>
+            <p class="service-price gradient-text">5 000 – 15 000 ₽</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">🎨</div>
+            <h3 class="service-title">Дизайн сайта (UI/UX)</h3>
+            <p class="service-desc">Современное и удобное оформление дизайна веб-сайта.</p>
+            <p class="service-price gradient-text">4 000 – 10 000 ₽</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">🔍</div>
+            <h3 class="service-title">SEO-оптимизация</h3>
+            <p class="service-desc">Базовая настройка заголовков, мета-тегов и структуры страницы.</p>
+            <p class="service-price gradient-text">2 000 – 5 000 ₽</p>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="service-icon">🛠️</div>
+            <h3 class="service-title">Прочие услуги</h3>
+            <p class="service-desc">Доработка существующих сайтов, исправления и правки.</p>
+            <p class="service-price gradient-text">По договорённости</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Контакты ===== -->
+    <section id="contacts">
+      <div class="container">
+        <div class="contact-box reveal">
+          <h2 class="section-title">Давайте <span class="gradient-text">работать вместе</span></h2>
+          <p class="section-subtitle" style="margin-bottom:0">
+            Есть идея или нужен сайт? Напишите мне — отвечу быстро!
+          </p>
+          <div class="contact-buttons">
+            <a href="https://t.me/fr_dvlp" target="_blank" rel="noopener" class="btn btn-primary">✈️ Написать в Telegram</a>
+            <a href="https://github.com/FrontDeveloper1" target="_blank" rel="noopener" class="btn btn-outline">🐙 GitHub: FrontDeveloper1</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Подвал ===== -->
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> Саша · Frontend-разработчик</div>
+  </footer>
+
+  <script>
+    // 1. Текущий год в подвале
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. Мобильное меню: открытие/закрытие по кнопке-бургеру
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+
+    burger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Закрываем меню после клика по ссылке
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // 3. Плавное появление элементов при прокрутке
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // анимируем только один раз
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+
